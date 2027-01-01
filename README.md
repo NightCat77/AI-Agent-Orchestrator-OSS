@@ -44,7 +44,7 @@ python3 -m orchestrator self-test
 node --check orchestrator/static/app.js
 ```
 
-Contract tests and offline checks are not a substitute for live provider validation. This snapshot is a review candidate, not an independently certified production release.
+Recorded validation on 1 January 2027: the credential-free self-test, recovery and JavaScript syntax checks passed. In a restricted Linux environment, the main unit suite recorded 356 passing, 61 failing and 7 skipped tests (424 total). Unavailable Linux sandbox capabilities affected some tests; not all failures have been isolated. The separate MCP suite did not run because the installed dependency version did not meet the declared requirement. These results are not a complete passing CI run. Live provider integration and native Windows operation are not certified.
 
 ## Architecture and security
 
@@ -56,4 +56,6 @@ Contract tests and offline checks are not a substitute for live provider validat
 
 ## Status and licensing
 
-This is a private review candidate prepared from an existing maintained codebase. Publication and the license remain subject to the owner's approval. No public release, usage metrics or third-party endorsements are claimed.
+This is a public source preview of an earlier implementation. It is not a production-ready release. No usage metrics or third-party endorsements are claimed.
+
+Copyright (C) 2026–2027 NightCat77. The source distributed in this repository is offered under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only), without warranty. External dependencies and tools retain their own licenses and terms. This license applies to the material distributed here, not to unrelated projects or unpublished material.
