@@ -1,0 +1,28 @@
+{
+  "description": "Readiness reference only. This JSON is not loaded by the runtime. Set environment variables inside the WSL shell that launches the application.",
+  "openai": {
+    "implemented": true,
+    "environment_variable_names": ["OPENAI_API_KEY", "ORCHESTRATOR_OPENAI_MODEL", "ORCHESTRATOR_OPENAI_STRONG_MODEL", "ORCHESTRATOR_OPENAI_REASONING"],
+    "required": ["OPENAI_API_KEY", "ORCHESTRATOR_OPENAI_MODEL"],
+    "status_before_configuration": "Not configured",
+    "status_after_configuration": "Configured (not probed)",
+    "endpoint": "https://api.openai.com/v1/responses"
+  },
+  "local_model": {
+    "implemented": true,
+    "status": "Offline until actual model inventory and structured inference health succeed",
+    "environment_variable_names": ["LOCAL_MODEL_ENDPOINT", "LOCAL_MODEL", "LOCAL_STRONG_MODEL", "NORMAL_MODEL", "STRONG_MODEL", "LOCAL_MODEL_TIMEOUT", "LOCAL_MODEL_HEALTH_TTL", "LOCAL_MODEL_TEMPERATURE"],
+    "temperature_configuration": "Unset LOCAL_MODEL_TEMPERATURE omits temperature from inference requests, honoring runtime/model defaults. Optional explicit value must be finite from 0 to 2. Constructor temperature overrides environment; explicit None omits the field. Configuration status reports requested temperature or backend-default without guessing the effective backend value.",
+    "timeout_configuration": "LOCAL_MODEL_TIMEOUT: finite seconds > 0 and <= 3600; default 180. LOCAL_MODEL_HEALTH_TTL: finite seconds >= 0 and <= 1800; default 60. Explicit constructor arguments override environment. For measured CPU inference and queued specialist requests, the operator can select 1800 and 900 respectively; all requests still have a total deadline and provider failures invalidate health.",
+    "example_endpoint": "http://127.0.0.1:11434",
+    "required": ["LOCAL_MODEL"],
+    "profiles": "LOCAL_STRONG_MODEL defaults to the same actual LOCAL_MODEL; NORMAL_MODEL/STRONG_MODEL are aliases",
+    "integration_boundary": "orchestrator.local_provider.LocalModelProvider implements ModelProvider through loopback-only OpenAI-compatible HTTP. Explicit local configuration never falls back to cloud."
+  },
+  "future_windows_host": {
+    "implemented": false,
+    "status": "Offline",
+    "contract": "docs/WINDOWS_HOST_CONTRACT.md"
+  },
+  "secrets": "Do not put credentials in this file, Git, screenshots, shell history, or logs. No env file is loaded automatically."
+}

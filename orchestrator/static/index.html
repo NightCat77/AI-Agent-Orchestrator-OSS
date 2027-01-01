@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080a10"><meta name="description" content="A persistent, evidence-driven multi-agent workspace.">
+  <title>ASTRA · Mission control</title><link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="ASTRA mission control"><span class="brand-mark">◈</span><span>ASTRA<span class="brand-caption">MISSION CONTROL</span></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◉</span> Overview</button>
+        <button class="nav-item" data-view="agents"><span class="nav-icon">⬡</span> Agents <span id="nav-agent-count" class="nav-count">—</span></button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">▦</span> Tasks</button>
+        <button class="nav-item" data-view="memory"><span class="nav-icon">▱</span> Project memory</button>
+        <button class="nav-item" data-view="integrations"><span class="nav-icon">⌘</span> System</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> History</button>
+      </nav>
+      <div class="sidebar-note"><span class="small-orb"></span><strong>Continuity by design.</strong><p>One coordinator.<br>Recorded work. Lasting memory.</p></div>
+      <div class="connection"><span id="connection-dot" class="status-dot"></span><div id="connection-text">Connecting to runtime<span>Local persistent workspace</span></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-view">Overview</strong></div><div class="topbar-right"><span id="execution-label" class="runtime-pill">SESSION + CONTROL</span><span class="topbar-symbol">◈</span></div></header>
+      <div class="content">
+        <section class="page-heading"><div><div class="eyebrow">INTELLIGENCE, COORDINATED</div><h1 id="page-title">Mission control<span>.</span></h1><p id="page-subtitle">One goal. A coordinated team. A verifiable result.</p></div><div class="heading-state"><span class="status-dot" id="mission-dot"></span><span id="mission-status">Awaiting a mission</span></div></section>
+        <div id="error-banner" class="error-banner" role="alert" hidden></div>
+        <section class="mission-composer glass" aria-label="Mission controls">
+          <form id="mission-form"><label for="goal" class="compose-icon" aria-label="Mission goal">✧</label><input id="goal" name="goal" maxlength="4000" required placeholder="What would you like the team to accomplish?" autocomplete="off"><button id="launch-button" class="primary-button" type="submit">Launch mission <span>↗</span></button></form>
+          <div class="execution-controls"><div class="engine-select-wrap"><label for="mission-mode">NEW MISSION</label><select id="mission-mode" aria-label="Mission execution mode"><option value="codex_native">ASTRA · Codex session</option><option value="audit">Repository audit</option><option value="development">AI development</option></select></div><div id="model-availability" class="model-availability" role="status">Session metadata UNKNOWN</div></div>
+          <p id="session-instruction" class="session-instruction" role="status">Start and continue native missions in the current Codex session. This dashboard displays persisted control state.</p>
+          <div class="mission-tools"><div class="mission-select-wrap"><label for="mission-select">MISSION</label><select id="mission-select" aria-label="Selected mission"><option value="">No missions yet</option></select></div><div class="mission-actions"><button id="stop-button" class="text-button" disabled>Stop</button><button id="resume-button" class="text-button" disabled>Resume <span>↗</span></button></div></div>
+        </section>
+        <div id="view-content"></div>
+        <footer><span>AI-Agent-Orchestrator</span><span id="sync-label">Waiting for persisted state</span></footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="detail-dialog"><div class="dialog-top"><span class="eyebrow">INSPECT EXECUTION</span><button id="close-dialog" class="icon-button" aria-label="Close details">×</button></div><div id="dialog-content"></div></dialog>
+</body>
+</html>
